@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+h1 a {
+    color: black;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eee;
+}
+
+/* Completed vs pending */
+tr.pending {
+    background: #fff;
+}
+
+tr.completed {
+    background: #e6f4e6;
+    color: #777;
+}
+
+tr.completed .title {
+    text-decoration: line-through;
+}
+
+/* Buttons and links */
+button, .btn {
+    font-size: 14px;
+    padding: 4px 8px;
+    border: 1px solid #999;
+    background: #f5f5f5;
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form.inline {
+    display: inline;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+input, textarea {
+    font-family: inherit;
+    width: 400px;
+    padding: 5px;
+}
+
+.message {
+    background: #ffffcc;
+    padding: 6px;
+    border: 1px solid #ddd;
+}
+
+.error {
+    color: red;
+}
+
+.empty {
+    color: #555;
+}

@@ -1,0 +1,37 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<p><a href="{% url 'task_create' %}" class="btn">+ Add New Task</a></p>
+
+{% if tasks %}
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for task in tasks %}
+            <tr class="{% if task.completed %}completed{% else %}pending{% endif %}">
+                <td class="title">{{ task.title }}</td>
+                <td>{{ task.description|default:"-" }}</td>
+                <td>{{ task.created_at|date:"d M Y, h:i A" }}</td>
+                <td>{% if task.completed %}Completed{% else %}Pending{% endif %}</td>
+                <td class="actions">
+                    <form method="post" action="{% url 'task_toggle' task.pk %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit">
+                            {% if task.completed %}Mark Pending{% else %}Mark Complete{% endif %}
+                        </button>
+                    </form>
+                    <a href="{% url 'task_update' task.pk %}" class="btn">Edit</a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p class="empty">No tasks available. Add a new task to get started.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{% if is_edit %}Edit Task{% else %}Add Task{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if is_edit %}Edit Task{% else %}Add Task{% endif %}</h2>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <p>
+        <label for="{{ form.title.id_for_label }}">Title</label><br>
+        {{ form.title }}
+        {% for error in form.title.errors %}<br><span class="error">{{ error }}</span>{% endfor %}
+    </p>
+    <p>
+        <label for="{{ form.description.id_for_label }}">Description</label><br>
+        {{ form.description }}
+    </p>
+    <button type="submit">{% if is_edit %}Save{% else %}Add Task{% endif %}</button>
+    <a href="{% url 'task_list' %}" class="btn">Cancel</a>
+</form>
+{% endblock %}
